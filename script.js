@@ -61,6 +61,26 @@ const inputLoanAmount = document.querySelector(".form__input--loan-amount");
 const inputCloseUsername = document.querySelector(".form__input--user");
 const inputClosePin = document.querySelector(".form__input--pin");
 
+const calDisplaySummary = function (movements) {
+  const incomes = movements
+    .filter((mov) => mov > 0)
+    .reduce((acc, mov) => acc + mov, 0);
+  labelSumIn.textContent = `${incomes} EUR`;
+
+  const out = movements
+    .filter((mov) => mov < 0)
+    .reduce((acc, mov) => acc + mov, 0);
+  labelSumOut.textContent = `${Math.abs(out)} EUR`;
+
+  //calculate interest
+  const interest = movements
+    .filter((mov) => mov > 0)
+    .map((deposit) => (deposit * 1.2) / 100)
+    .reduce((acc, int) => acc + int, 0);
+  labelSumInterest.textContent = `${interest} EUR`;
+};
+calDisplaySummary(account1.movements);
+
 //create usernane as a three initials from name
 const createUsernames = function (accs) {
   accs.forEach(function (acc) {
@@ -72,7 +92,7 @@ const createUsernames = function (accs) {
   });
 };
 createUsernames(accounts);
-console.log(accounts);
+//console.log(accounts);
 
 const calcDisplayBalance = function (movements) {
   const balance = movements.reduce((acc, mov) => acc + mov, 0);
@@ -107,6 +127,15 @@ for (const mov of movements) {
   balance2 += mov;
 }
 console.log(balance2); //3840
+
+//PIPELINE
+const eurToUsd = 1.1;
+const totalDepositsUSD = movements
+  .filter((mov) => mov > 0)
+  .map((deposit) => deposit * eurToUsd)
+  .reduce((acc, deposit) => acc + deposit, 0);
+
+console.log(totalDepositsUSD); // 4224
 
 /////////////////////////////////////////////////
 /////////////////////////////////////////////////
