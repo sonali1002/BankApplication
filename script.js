@@ -134,7 +134,6 @@ const totalDepositsUSD = movements
   .filter((mov) => mov > 0)
   .map((deposit) => deposit * eurToUsd)
   .reduce((acc, deposit) => acc + deposit, 0);
-
 console.log(totalDepositsUSD); // 4224
 
 /////////////////////////////////////////////////
@@ -152,3 +151,14 @@ const currencies = new Map([
 /////////////////////////////////////////////////
 let arr = ["a", "b", "c", "d", "e"];
 console.log(arr.slice(2));
+
+// Find method
+const firstWithdrawal = movements.find((mov) => mov < 0);
+console.log(movements); // [200, 450, -400, 3000, -650, -130, 70, 1300]
+console.log(firstWithdrawal); // -400
+console.log(accounts);
+
+//find respective account using find method
+const account = accounts.find((acc) => acc.owner === "Jessica Davis");
+console.log(account);
+// {owner: 'Jessica Davis', movements: Array(8), interestRate: 1.5, pin: 2222, username: 'jd'}
